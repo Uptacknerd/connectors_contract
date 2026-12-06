@@ -1,7 +1,11 @@
 """Shared exception hierarchy for broker connectors.
 
-Connectors map their native exceptions onto this hierarchy in their
-adapter. The contract never imports a connector package.
+These classes are stable inheritance bases. Connectors may either map
+their native exceptions onto this hierarchy in an adapter, OR inherit
+directly from these classes (e.g. via multiple inheritance with their
+own broker-specific bases, such as
+``class BadCredentialsError(LoginError, contract.BadCredentialsError)``).
+The contract never imports a connector package.
 """
 
 from __future__ import annotations
@@ -13,7 +17,12 @@ if TYPE_CHECKING:  # pragma: no cover
 
 
 class ConnectorError(Exception):
-    """Base class for all connector errors."""
+    """Base class for all connector errors.
+
+    This is the intended root for connector-specific exception
+    hierarchies: connectors may subclass it (directly or via the
+    classes below) to build their own broker-specific hierarchies.
+    """
 
 
 class AuthenticationError(ConnectorError):
@@ -25,7 +34,8 @@ class BadCredentialsError(AuthenticationError):
 
     Attributes:
         remaining_attempts: Attempts left before throttling, when the
-            broker reports it (Degiro), else ``None``.
+            broker reports it (Degiro), else ``None``. Part of the
+            stable base API.
     """
 
     def __init__(
@@ -39,7 +49,8 @@ class TwoFactorRequiredError(AuthenticationError):
     """The broker requires a second factor to complete login.
 
     Attributes:
-        methods: 2FA methods the broker offers for this account.
+        methods: 2FA methods the broker offers for this account. Part
+            of the stable base API.
     """
 
     def __init__(
@@ -76,7 +87,8 @@ class ConnectorHTTPError(ConnectorError):
     """The broker returned an unexpected HTTP failure.
 
     Attributes:
-        status_code: The HTTP status code, when known.
+        status_code: The HTTP status code, when known. Part of the
+            stable base API.
     """
 
     def __init__(self, message: str, *, status_code: int | None = None) -> None:

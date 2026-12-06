@@ -153,9 +153,12 @@ ConnectorError(Exception)
 └── ConnectorDataError             (unparseable/invalid response)
 ```
 
-Connectors map their native exceptions onto this hierarchy in their
-adapter (Degiro's `BadCredentialsError` → contract
-`BadCredentialsError`, etc.). The contract never imports a connector.
+These classes are stable inheritance bases. Connectors may either map
+their native exceptions onto this hierarchy in an adapter, or inherit
+from these classes directly — e.g. `class DegiroError(ConnectorError)`
+or `class BadCredentialsError(LoginError, contract.BadCredentialsError)`
+via multiple inheritance with their own broker-specific bases. The
+contract never imports a connector.
 
 ## Capability descriptor
 
