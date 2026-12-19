@@ -1,4 +1,4 @@
-"""Capability descriptor for broker connectors.
+"""Capability descriptors for broker connectors and data collectors.
 
 Brokers expose different features; each connector advertises what it
 supports via :attr:`connectors_contract.protocols.BrokerConnector.capabilities`.
@@ -11,6 +11,14 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
+
+
+class AssetClass(Enum):
+    """Market-data asset classes a collector may support."""
+
+    STOCK = "stock"
+    CRYPTO = "crypto"
+    FOREX = "forex"
 
 
 class TwoFactorMethod(Enum):
@@ -40,6 +48,9 @@ class Capabilities:
         cash: Whether cash balances can be listed.
         portfolio_value_history: Whether a total-value time series can be
             fetched.
+        fractional_positions: Whether position quantities may be fractional.
+        currency_decimal_places: Number of decimal places used for currency
+            amounts.
     """
 
     two_factor: bool = False
@@ -50,3 +61,16 @@ class Capabilities:
     transactions: bool = False
     cash: bool = False
     portfolio_value_history: bool = False
+    fractional_positions: bool = True
+    currency_decimal_places: int = 2
+
+
+@dataclass(frozen=True)
+class DataCollectorCapabilities:
+    """Asset classes supported by a market-data collector."""
+
+    supported_asset_classes: tuple[AssetClass, ...] = ()
+
+    def supports(self, asset_class: AssetClass) -> bool:
+        """Return whether this collector supports *asset_class*."""
+        return asset_class in self.supported_asset_classes

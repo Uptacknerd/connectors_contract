@@ -10,6 +10,10 @@ The goal is to let a portfolio manager application code against one
 broker-agnostic interface, while each connector keeps its own HTTP,
 authentication, and parsing details.
 
+The package also defines `DataCollectorCapabilities` for market-data
+collectors. Collectors declare support for stocks, crypto, and/or forex
+using `AssetClass`.
+
 ## Design principles
 
 1. **Async-first.** Both existing clients are `httpx.AsyncClient`-based;
@@ -178,6 +182,25 @@ class Capabilities:
 Each connector exposes `capabilities: Capabilities`. Callers check
 capabilities before invoking optional operations; the protocol methods
 still raise `ConnectorNotSupportedError` when called regardless.
+
+### Market-data collectors
+
+Collectors can use a separate descriptor to declare supported asset
+classes without mixing market-data support into broker capabilities:
+
+```python
+from connectors_contract import AssetClass, DataCollectorCapabilities
+
+capabilities = DataCollectorCapabilities(
+    supported_asset_classes=(AssetClass.STOCK, AssetClass.FOREX)
+)
+if capabilities.supports(AssetClass.STOCK):
+    ...
+```
+
+`AssetClass` currently defines `STOCK`, `CRYPTO`, and `FOREX`. The
+supported-assets tuple defaults to empty so a collector must explicitly
+declare its coverage.
 
 ## The `BrokerConnector` protocol
 

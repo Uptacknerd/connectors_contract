@@ -7,10 +7,12 @@ import pytest
 
 from connectors_contract import (
     Account,
+    AssetClass,
     BrokerConnector,
     Capabilities,
     CashBalance,
     ConnectorNotSupportedError,
+    DataCollectorCapabilities,
     LoginOutcome,
     LoginStatus,
     PortfolioValuePoint,
@@ -233,3 +235,24 @@ def test_capabilities_defaults():
     assert caps.transactions is False
     assert caps.cash is False
     assert caps.portfolio_value_history is False
+
+
+def test_data_collector_capabilities_for_market_asset_classes():
+    capabilities = DataCollectorCapabilities(
+        supported_asset_classes=(
+            AssetClass.STOCK,
+            AssetClass.CRYPTO,
+            AssetClass.FOREX,
+        )
+    )
+
+    assert capabilities.supports(AssetClass.STOCK)
+    assert capabilities.supports(AssetClass.CRYPTO)
+    assert capabilities.supports(AssetClass.FOREX)
+
+
+def test_data_collector_capabilities_default_to_no_supported_assets():
+    capabilities = DataCollectorCapabilities()
+
+    assert capabilities.supported_asset_classes == ()
+    assert not capabilities.supports(AssetClass.STOCK)

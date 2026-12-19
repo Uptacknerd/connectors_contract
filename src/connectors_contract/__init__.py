@@ -1,6 +1,11 @@
-"""Common broker connector interface shared by boursedirect_api and degiro_api."""
+"""Common broker and market-data connector contracts."""
 
-from connectors_contract.capabilities import Capabilities, TwoFactorMethod
+from connectors_contract.capabilities import (
+    AssetClass,
+    Capabilities,
+    DataCollectorCapabilities,
+    TwoFactorMethod,
+)
 from connectors_contract.exceptions import (
     AccountBlockedError,
     AuthenticationError,
@@ -29,6 +34,7 @@ from connectors_contract.protocols import BrokerConnector, require_capability
 __all__ = [
     "Account",
     "AccountBlockedError",
+    "AssetClass",
     "AuthenticationError",
     "BadCredentialsError",
     "BrokerConnector",
@@ -39,6 +45,7 @@ __all__ = [
     "ConnectorError",
     "ConnectorHTTPError",
     "ConnectorNotSupportedError",
+    "DataCollectorCapabilities",
     "LoginOutcome",
     "LoginStatus",
     "PortfolioValuePoint",
