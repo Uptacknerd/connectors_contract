@@ -27,8 +27,9 @@ using `AssetClass`.
    contract defines a minimal, normalized model per concept that every
    connector can map to.
 4. **Capabilities, not promises.** Brokers expose different features
-   (Bourse Direct has no verified transactions endpoint yet; Degiro has
-   one portfolio per account). The interface declares the full surface;
+   (Bourse Direct pushes its full order history over a WebSocket and
+   filters transactions client-side; Degiro has one portfolio per
+   account). The interface declares the full surface;
    each connector advertises what it supports via a `capabilities`
    descriptor, and unsupported operations raise `ConnectorNotSupportedError`
    rather than silently returning empty data.
@@ -177,6 +178,8 @@ class Capabilities:
     transactions: bool = False
     cash: bool = False
     portfolio_value_history: bool = False
+    transaction_sync_modes: tuple[str, ...] = ("full", "incremental")
+    # "full" = full history sync, "incremental" = sync since last known date
 ```
 
 Each connector exposes `capabilities: Capabilities`. Callers check

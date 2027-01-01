@@ -235,6 +235,12 @@ def test_capabilities_defaults():
     assert caps.transactions is False
     assert caps.cash is False
     assert caps.portfolio_value_history is False
+    assert caps.transaction_sync_modes == ("full", "incremental")
+
+
+def test_capabilities_can_declare_full_only_transaction_sync():
+    caps = Capabilities(transactions=True, transaction_sync_modes=("full",))
+    assert caps.transaction_sync_modes == ("full",)
 
 
 def test_data_collector_capabilities_for_market_asset_classes():
