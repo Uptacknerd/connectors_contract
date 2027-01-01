@@ -3,7 +3,6 @@
 from dataclasses import FrozenInstanceError
 
 import pytest
-
 from connectors_contract import (
     Account,
     CashBalance,

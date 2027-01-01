@@ -7,15 +7,8 @@ imports a connector package. Unsupported operations raise
 
 from __future__ import annotations
 
-import sys
 from datetime import date
-
-if sys.version_info >= (3, 11):
-    from typing import Self
-else:  # pragma: no cover
-    from typing_extensions import Self
-
-from typing import Protocol, runtime_checkable
+from typing import Protocol, Self, runtime_checkable
 
 from connectors_contract.capabilities import Capabilities, TwoFactorMethod
 from connectors_contract.exceptions import ConnectorNotSupportedError

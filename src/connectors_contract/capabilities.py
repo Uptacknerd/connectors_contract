@@ -45,6 +45,10 @@ class Capabilities:
             login (Degiro: False; Bourse Direct: True).
         positions: Whether current holdings can be listed.
         transactions: Whether transaction history can be listed.
+        transaction_sync_modes: Transaction sync modes supported by the
+            connector. Allowed values: ``"full"`` (full history sync) and
+            ``"incremental"`` (sync since last sync date). Defaults to
+            both.
         cash: Whether cash balances can be listed.
         portfolio_value_history: Whether a total-value time series can be
             fetched.
@@ -59,6 +63,7 @@ class Capabilities:
     multiple_accounts: bool = False
     positions: bool = False
     transactions: bool = False
+    transaction_sync_modes: tuple[str, ...] = ("full", "incremental")
     cash: bool = False
     portfolio_value_history: bool = False
     fractional_positions: bool = True
