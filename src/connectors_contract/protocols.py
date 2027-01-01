@@ -8,7 +8,9 @@ imports a connector package. Unsupported operations raise
 from __future__ import annotations
 
 from datetime import date
-from typing import Protocol, Self, runtime_checkable
+from typing import Protocol, runtime_checkable
+
+from typing_extensions import Self
 
 from connectors_contract.capabilities import Capabilities, TwoFactorMethod
 from connectors_contract.exceptions import ConnectorNotSupportedError

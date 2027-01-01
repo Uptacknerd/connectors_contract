@@ -1,7 +1,7 @@
 """Protocol conformance tests with a fake connector implementation."""
 
 from datetime import date
-from typing import Self
+from typing_extensions import Self
 
 import pytest
 from connectors_contract import (
